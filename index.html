@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГОСШУТКИ - Официальный портал абсурдных государственных услуг</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: #2a5298;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .login-btn {
+            background: white;
+            color: #2a5298;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Навигация */
+        .nav {
+            background-color: #153b75;
+            padding: 10px 0;
+        }
+        
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-list a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        
+        .nav-list a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Основной контент */
+        .main-content {
+            padding: 30px 0;
+            min-height: 70vh;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #2a5298;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+        
+        .service-card p {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .apply-btn {
+            background-color: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        
+        .apply-btn:hover {
+            background-color: #1e3c72;
+        }
+        
+        /* Баннер */
+        .banner {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        /* Футер */
+        .footer {
+            background-color: #1a1a1a;
+            color: #aaa;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">🤡</div>
+                    <div class="logo-text">
+                        <h1>ГОСШУТКИ</h1>
+                        <p>Официальный портал абсурдных государственных услуг</p>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">👤</div>
+                    <button class="login-btn" id="loginBtn">Войти в личный кабинет</button>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-list">
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#about">О портале</a></li>
+                    <li><a href="#faq">ЧаВо</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="main-content container">
+        <div class="banner">
+            <h2>✨ Внимание! С 1 апреля открыта запись на новые абсурдные услуги!</h2>
+            <p>Получите сертификат "Профессионального бездельника" или лицензию на громкий смех в общественных местах!</p>
+        </div>
+        
+        <h2 id="services">Популярные услуги</h2>
+        <div class="services-grid">
+            <!-- Карточка услуги 1 -->
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Справка о том, что вы не верблюд</h3>
+                <p>Официальный документ, подтверждающий вашу принадлежность к человеческому роду. Действителен 3 года.</p>
+                <button class="apply-btn" data-service="Справка о том, что вы не верблюд">Подать заявление</button>
+            </div>
+            
+            <!-- Карточка услуги 2 -->
+            <div class="service-card">
+                <div class="service-icon">🧾</div>
+                <h3>Разрешение на ношение носков разного цвета</h3>
+                <p>Легализуйте свой стиль! Получите официальное разрешение на несоответствие цвета носков.</p>
+                <button class="apply-btn" data-service="Разрешение на ношение носков разного цвета">Подать заявление</button>
+            </div>
+            
+            <!-- Карточка услуги 3 -->
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Лицензия на ворчание по утрам</h3>
+                <p>Законное право выражать недовольство до 10:00 утра без последствий со стороны домочадцев.</p>
+                <button class="apply-btn" data-service="Лицензия на ворчание по утрам">Подать заявление</button>
+            </div>
+            
+            <!-- Карточка услуги 4 -->
+            <div class="service-card">
+                <div class="service-icon">🏛️</div>
+                <h3>Выходной от выходных</h3>
+                <p>Официальный документ, освобождающий вас от необходимости отдыхать в выходные дни.</p>
+                <button class="apply-btn" data-service="Выходной от выходных">Подать заявление</button>
+            </div>
+            
+            <!-- Карточка услуги 5 -->
+            <div class="service-card">
+                <div class="service-icon">🎫</div>
+                <h3>Пропуск в параллельную реальность</h3>
+                <p>Оформите временный пропуск для посещения альтернативных вселенных (доступ ограничен).</p>
+                <button class="apply-btn" data-service="Пропуск в параллельную реальность">Подать заявление</button>
+            </div>
+            
+            <!-- Карточка услуги 6 -->
+            <div class="service-card">
+                <div class="service-icon">📜</div>
+                <h3>Диплом "Специалиста по поиску крайних"</h3>
+                <p>Государственный образец. Подтверждает вашу квалификацию в поиске виноватых в любой ситуации.</p>
+                <button class="apply-btn" data-service="Диплом 'Специалиста по поиску крайних'">Подать заявление</button>
+            </div>
+        </div>
+        
+        <div id="about" style="margin-top: 50px; padding: 30px; background: white; border-radius: 8px;">
+            <h2>О портале "ГОСШУТКИ"</h2>
+            <p>Добро пожаловать на единственный официальный портал государственных услуг, которые вам никогда не понадобятся! Наш портал создан для тех, кто ценит абсурд, юмор и легкомыслие в сфере бюрократии.</p>
+            <p>Все услуги являются вымышленными и созданы в развлекательных целях. Никакие реальные документы или разрешения через этот сайт не выдаются.</p>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>ГОСШУТКИ</h4>
+                    <ul>
+                        <li><a href="#about">О портале</a></li>
+                        <li><a href="#services">Все услуги</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#faq">Частые вопросы</a></li>
+                        <li><a href="#">Поддержка</a></li>
+                        <li><a href="#">Обратная связь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📞 8-800-ХХХ-ХХХ</li>
+                        <li>✉️ info@gosshutki.ru</li>
+                        <li>📍 Улица Абсурда, д. 13</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 ГОСШУТКИ. Все "права" защищены. Сайт является шуточной пародией и не имеет отношения к реальным государственным услугам.</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Настоящий сайт создан в развлекательных целях. Любое сходство с реальными сервисами случайно.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для входа -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Вход в личный кабинет</h2>
+            <p style="margin-bottom: 20px; color: #666;">Для доступа к абсурдным услугам требуется авторизация</p>
+            <div class="form-group">
+                <label>Логин (ваше смешное прозвище)</label>
+                <input type="text" id="username" placeholder="Например: КапитанОчевидность">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="password" placeholder="Не менее 3 символов">
+            </div>
+            <button class="apply-btn" id="submitLogin">Войти в абсурд</button>
+            <p style="margin-top: 15px; text-align: center; color: #888; font-size: 0.9rem;">Нажимая "Войти", вы соглашаетесь с тем, что это всего лишь шутка</p>
+        </div>
+    </div>
+
+    <!-- Модальное окно для заявки -->
+    <div class="modal" id="applicationModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAppModal">&times;</span>
+            <h2 id="applicationTitle">Заявление на услугу</h2>
+            <div class="form-group">
+                <label>Ваше полное имя</label>
+                <input type="text" id="fullName" placeholder="Иван Иванов">
+            </div>
+            <div class="form-group">
+                <label>Электронная почта</label>
+                <input type="email" id="email" placeholder="example@mail.ru">
+            </div>
+            <div class="form-group">
+                <label>Причина обращения</label>
+                <textarea id="reason" rows="3" placeholder="Опишите, зачем вам нужна эта абсурдная услуга..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Уровень абсурдности</label>
+                <select id="absurdLevel">
+                    <option value="low">Низкий (почти серьезно)</option>
+                    <option value="medium" selected>Средний (стандартный абсурд)</option>
+                    <option value="high">Высокий (полный бред)</option>
+                    <option value="extreme">Экстремальный (за гранью понимания)</option>
+                </select>
+            </div>
+            <button class="apply-btn" id="submitApplication">Отправить в никуда</button>
+            <p style="margin-top: 15px; text-align: center; color: #888; font-size: 0.9rem;">Ваша заявка будет обработана никогда. Это же шутка!</p>
+        </div>
+    </div>
+
+    <script>
+        // Элементы DOM
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeAppModal = document.getElementById('closeAppModal');
+        const submitLogin = document.getElementById('submitLogin');
+        const applyButtons = document.querySelectorAll('.apply-btn');
+        const applicationModal = document.getElementById('applicationModal');
+        const applicationTitle = document.getElementById('applicationTitle');
+        const submitApplication = document.getElementById('submitApplication');
+        
+        // Открытие модального окна входа
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        // Закрытие модального окна входа
+        closeModal.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        // Закрытие модального окна заявки
+        closeAppModal.addEventListener('click', () => {
+            applicationModal.style.display = 'none';
+        });
+        
+        // Вход в систему (шуточный)
+        submitLogin.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            if (username) {
+                alert(`Добро пожаловать в абсурд, ${username}! Ваши учетные данные нигде не сохранены, потому что это шутка.`);
+                loginModal.style.display = 'none';
+            } else {
+                alert('Придумайте смешное прозвище!');
+            }
+        });
+        
+        // Обработка нажатия на кнопки "Подать заявление"
+        applyButtons.forEach(button => {
+            if (button.dataset.service) {
+                button.addEventListener('click', () => {
+                    const serviceName = button.dataset.service;
+                    applicationTitle.textContent = `Заявление на услугу: "${serviceName}"`;
+                    applicationModal.style.display = 'flex';
+                });
+            }
+        });
+        
+        // Отправка заявки (шуточная)
+        submitApplication.addEventListener('click', () => {
+            const fullName = document.getElementById('fullName').value;
+            const absurdLevel = document.getElementById('absurdLevel').value;
+            const absurdText = {
+                low: "низкого",
+                medium: "среднего", 
+                high: "высокого",
+                extreme: "экстремального"
+            }[absurdLevel];
+            
+            if (fullName) {
+                alert(`Уважаемый(ая) ${fullName}!\n\nВаша заявка на "${applicationTitle.textContent.replace('Заявление на услугу: ', '')}" успешно отправлена в никуда!\nУровень абсурдности: ${absurdText}.\n\nОжидайте ответа никогда. Спасибо за участие в шутке!`);
+                applicationModal.style.display = 'none';
+                
+                // Очистка формы
+                document.getElementById('fullName').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('reason').value = '';
+                document.getElementById('absurdLevel').value = 'medium';
+            } else {
+                alert('Пожалуйста, введите ваше имя для этой абсурдной процедуры!');
+            }
+        });
+        
+        // Закрытие модальных окон при клике вне их
+        window.addEventListener('click', (event) => {
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === applicationModal) {
+                applicationModal.style.display = 'none';
+            }
+        });
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
